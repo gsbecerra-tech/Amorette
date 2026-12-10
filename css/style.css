@@ -415,6 +415,103 @@ body {
   display: inline-flex;
 }
 
+
+/*--Configuración barra para seleccionar los productos--*/
+.category-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem;
+  margin-bottom: 2.5rem;
+  background: #ffffff;
+  border: 1px solid rgba(0, 55, 96, 0.12);
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(0, 55, 96, 0.06);
+}
+
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.25rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--azul);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
+
+
+.category-pill:hover {
+  background: var(--rosa-claro);
+}
+
+
+.category-pill.is-active {
+  background: var(--azul);
+  color: var(--cream);
+}
+
+
+/*-------------Promociones, ofertas, novedades -------------------*/
+.newsletter {
+  padding:2rem 0;
+  background:linear-gradient(90deg, var(--cream) 0%, var(--rosa) 100%);
+  color: var(--chocolate);
+}
+
+
+.newsletter-inner {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem;
+}
+
+
+.subscribe-form {
+  display:flex;
+  gap:0.5rem;
+}
+
+
+.subscribe-form input {
+  padding:0.6rem 0.8rem;
+  border-radius:8px;
+  border:none;
+  outline:none;
+}
+
+
+.form-message {
+  margin-top:0.6rem;
+}
+
+.btn-promo{
+background:var(--rosa-claro);
+color:var(--chocolate);
+border-radius:8px;
+border:none;
+display:inline-block;
+padding:0.75rem 1.5rem;
+font-weight: 600;
+}
+
+.btn-promo:hover{
+  background: var(--rosa-claro);
+  color:var(--cream);
+}
+
+
+
 /* === FOOTER === */
 .footer-amorette {
   background: var(--rosa-claro);
