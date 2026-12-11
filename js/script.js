@@ -18,12 +18,8 @@ document.addEventListener("DOMContentLoaded", () => {
 const videoCards = document.querySelectorAll('[data-video-card]');
 
 
-
-
 // Detecta si el dispositivo dispone de ratón/trackpad y puede usar hover.
 const hoverAvailable = window.matchMedia('(hover: hover) and (pointer: fine)');
-
-
 
 
 /**
@@ -35,7 +31,6 @@ function updateVideoButton(card, isPlaying) {
   const toggleButton = card.querySelector('[data-video-toggle]');
   const toggleText = card.querySelector('[data-toggle-text]');
   const toggleIcon = card.querySelector('[data-toggle-icon]');
-
 
 
 
@@ -151,16 +146,12 @@ videoCards.forEach((card) => {
   });
 
 
-
-
   // En computadoras: pausar al salir de la tarjeta.
   card.addEventListener('pointerleave', (event) => {
     if (hoverAvailable.matches && event.pointerType === 'mouse') {
       pauseCardVideo(card);
     }
   });
-
-
 
 
   // En celular/tablet: el botón permite iniciar y pausar el video con un toque.
@@ -177,8 +168,6 @@ videoCards.forEach((card) => {
   }
 
 
-
-
   // Si el video termina por alguna razón, sincroniza el control.
   video.addEventListener('pause', () => {
     if (video.currentTime > 0 && !hoverAvailable.matches) {
@@ -187,3 +176,62 @@ videoCards.forEach((card) => {
     }
   });
 });
+
+//Menú de ropa amorette//
+
+const productosamorette = [
+    {
+      id: 1,
+      nombre: "Sudaderas Basics",
+      categoria: "sudaderas",
+      image: "img/img3.jpg",
+      etiqueta: "Sudaderas-basic",
+      descripcion: "Cómodas sudaderas de algodón con capucha y bolsillo frontal, disponibles en varios colores.",
+      precio: 250
+    },
+    {
+      id: 2,
+      nombre: "Sudadera Estampado",
+      categoria: "sudaderas",
+      image: "img/img4.jpg",
+      etiqueta: "Sudadera-estampado",
+      descripcion: "Sudadera con estampado moderno, ideal para un look casual.",
+      precio: 350
+    },
+    {
+      id: 3,
+      nombre: "Sudadera Wings",
+      categoria: "sudaderas",
+      image: "img/img5.jpg",
+      etiqueta: "Sudadera-wings",
+      descripcion: "Sudadera con diseño de brillos en la espalda, ideal para destacar en cualquier ocasión.",
+      precio: 399
+    },
+    {
+      id: 4,
+      nombre: "Sudadera Galaxy",
+      categoria: "sudaderas",
+      image: "img/img6.jpg",
+      etiqueta: "Sudaderas-blink",
+      descripcion: "Sudadera con diseño de destellos, ideal para un look moderno.",
+      precio: 500
+    },
+    {
+      id: 5,
+      nombre: "Sudadera Leopard",
+      categoria: "sudaderas",
+      image: "img/img7.jpg",
+      etiqueta: "Sudadera-leopard",
+      descripcion: "Sudadera con estampado de leopardo, perfecta para un estilo atrevido y elegante.",
+      precio: 450
+    },
+    {
+      id: 6,
+      nombre: "Sudadera Burgundy",
+      categoria: "sudaderas",
+      image: "img/img8.jpg",
+      etiqueta: "Sudadera-burgundy",
+      descripcion: "Sudadera en color burgundy, con doble cierre, ideal para un look sofisticado.",
+      precio: 400
+    },
+  ];

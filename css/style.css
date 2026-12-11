@@ -21,6 +21,10 @@ html {
     --rosa: #D7A6A0;
     --rosa-claro: #EBCBC5;
     --beige: #B69A88;
+    --durazno: #E5B9A9;
+    --blanco: #FFFFFF;
+    --rosa-arcilla: #D5A19A;
+    --café-claro: #B69A88;
 
 }
 /* ESTILOS PAGINAL PRINCIPAL*/
@@ -83,7 +87,7 @@ body {
 
 
 .main-nav__link {
-  color: #c9c9c9;
+  color: var(--chocolate);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 2px;
@@ -94,7 +98,43 @@ body {
 
 .main-nav__link:hover,
 .main-nav__link:focus-visible {
-  color: #ffffff;
+  color: var(--café-claro);
+}
+
+/*CONFIGURACIÓN CARRITO DE COMPRAS*/
+.cart-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 248, 225, 0.35);
+  background: var(--durazno);
+  color: var(--chocolate);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+
+
+.cart-trigger:hover {
+  transform: translateY(-1px);
+  background: var(--rosa-arcilla);
+}
+
+
+.cart-trigger__count {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--blanco);
+  color: var(--chocolate);
+  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 
@@ -168,8 +208,6 @@ body {
 }
 
 
-
-
 .intro-eyebrow,
 .contact-eyebrow {
   margin-bottom: 18px;
@@ -178,7 +216,6 @@ body {
   font-weight: 600;
   letter-spacing: 4px;
 }
-
 
 
 
@@ -510,7 +547,160 @@ font-weight: 600;
   color:var(--cream);
 }
 
+/* =================== CARRO DE COMPRAS =================== */
+.cart-amorette {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 22, 38, 0.55);
+  z-index: 40;
+}
 
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(100%, 380px);
+  height: 100vh;
+  background: #ffffff;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 300ms ease;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+}
+
+
+.cart-drawer.is-open {
+  transform: translateX(0);
+}
+
+
+.cart-amorette-header {
+  padding: 1.25rem 1.5rem;
+  background: var(--azul);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+.cart-close {
+  background: transparent;
+  border: none;
+  color: var(--cream);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+
+.cart-amorette-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+
+.cart-empty {
+  text-align: center;
+  color: #6b7280;
+  margin-top: 2rem;
+  font-size: 0.92rem;
+}
+
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(0, 55, 96, 0.1);
+}
+
+
+.cart-item__info h4 {
+  font-size: 0.95rem;
+  color: var(--azul);
+}
+
+
+.cart-item__info p {
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
+
+.cart-item__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+
+.qty-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 55, 96, 0.25);
+  background: var(--cream);
+  color: var(--azul);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+.cart-amorette-footer {
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid rgba(0, 55, 96, 0.12);
+  background: var(--cream);
+}
+
+
+.cart-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+}
+
+
+.cart-footer-actions {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0.65rem;
+}
+
+
+.btn-primary,
+.btn-secondary {
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  border: none;
+}
+
+
+.btn-primary {
+  background: var(--azul);
+  color: var(--cream);
+}
+
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--azul);
+  border: 1px solid rgba(0, 55, 96, 0.25);
+}
 
 /* === FOOTER === */
 .footer-amorette {
@@ -576,7 +766,7 @@ font-weight: 600;
 
 
 .footer-col a:hover {
-  color: var(--orange-light);
+  color: var(--durazno);
 }
 
 
